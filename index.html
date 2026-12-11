@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La propuesta — Un Tangazo, toque con quién toque... | EMPA</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #333333;
+      background-color: #ffffff;
+      line-height: 1.5;
+    }
+
+    /* Barra Superior Institucional */
+    .top-bar-campus {
+      background-color: #b9dbe9;
+      border-bottom: 1px solid #a3c9db;
+      padding: 10px 20px;
+    }
+
+    .top-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar-left img {
+      height: 36px !important;
+      width: auto !important;
+      object-fit: contain;
+      display: block;
+    }
+
+    .institution-name {
+      color: #1a365d;
+      font-weight: bold;
+      font-size: 1.02rem;
+      text-decoration: none;
+    }
+
+    .breadcrumb-campus {
+      font-size: 0.85rem;
+      color: #4a5568;
+    }
+
+    .breadcrumb-campus a {
+      color: #2b6cb0;
+      text-decoration: none;
+    }
+
+    .breadcrumb-campus a:hover {
+      text-decoration: underline;
+    }
+
+    .top-bar-right {
+      font-size: 0.85rem;
+      color: #2d3748;
+      font-weight: 600;
+    }
+
+    /* Contenedor Principal (Contenido Izquierda + Índice Derecha) */
+    .main-layout {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .content-column {
+      min-width: 0;
+    }
+
+    /* Título Flotante de Unidad dentro de la Columna Principal */
+    .sub-bar-campus {
+      margin-bottom: 12px;
+      padding: 4px 2px;
+    }
+
+    .sub-bar-titulo-destacado {
+      color: #7c8895;
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Franja Gris de Título de Lección */
+    .page-title-banner {
+      background-color: #f2f4f7;
+      padding: 12px 18px;
+      border-radius: 4px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #2d3748;
+      margin-bottom: 20px;
+    }
+
+    /* Índice Lateral Derecho Despejado */
+    .sidebar-column {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      height: fit-content;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      background-color: #f1f5f9;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      font-weight: bold;
+      font-size: 0.95rem;
+      color: #1e293b;
+      white-space: normal;
+      line-height: 1.3;
+    }
+
+    .sidebar-list {
+      list-style: none;
+    }
+
+    .sidebar-list li {
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .sidebar-list li:last-child {
+      border-bottom: none;
+    }
+
+    .sidebar-list a {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      text-decoration: none;
+      color: #4a5568;
+      font-size: 0.9rem;
+      line-height: 1.35;
+      transition: background-color 0.15s ease;
+    }
+
+    .sidebar-list a:hover {
+      background-color: #f8fafc;
+    }
+
+    .sidebar-list a.active {
+      background-color: #ebf8ff;
+      color: #2b6cb0;
+      font-weight: bold;
+      border-left: 3px solid #3182ce;
+      padding-left: 11px;
+    }
+
+    .step-num {
+      font-size: 0.8rem;
+      color: #718096;
+      font-weight: bold;
+      min-width: 20px;
+      padding-top: 1px;
+    }
+
+    .sidebar-list a.active .step-num {
+      color: #2b6cb0;
+    }
+
+    /* Bloque de Contenido Emulado (Página 1: La propuesta) */
+    .tango-card-wrapper {
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px;
+      background-color: #fff2cc;
+      color: #333333;
+      font-size: 1rem;
+      line-height: 1.5;
+      border-radius: 6px;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .tango-hero-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .tango-hero-img {
+      text-align: center;
+    }
+
+    .tango-hero-img img {
+      width: 140px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .tango-hero-text p {
+      margin: 0 0 8px 0;
+    }
+
+    .tango-hero-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tango-heading-main {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #333333;
+    }
+
+    .tango-highlight-materia {
+      width: 100%;
+      max-width: 340px;
+      margin: 10px auto 4px auto;
+      padding: 8px 12px;
+      background-color: #fff9e6;
+      text-align: center;
+      font-size: 1.25rem;
+      color: #333333;
+      border-radius: 4px;
+    }
+
+    .tango-resources-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px 0 16px 0;
+    }
+
+    .tango-pill {
+      background-color: #fff9e6;
+      padding: 8px 12px;
+      text-align: center;
+      color: #333333;
+      border-radius: 4px;
+      flex: 1 1 165px;
+    }
+
+    .tango-connector {
+      color: #333333;
+      padding: 0 2px;
+    }
+
+    .tango-closing-block {
+      padding: 4px 8px;
+    }
+
+    /* Pie Institucional Unificado */
+    .lms-footer-credits {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #718096;
+      letter-spacing: 0.3px;
+      padding: 20px;
+      margin-top: 24px;
+      border-top: 1px solid #edf2f7;
+    }
+
+    /* Navegación Inferior Anterior / Siguiente */
+    .lesson-nav-bottom {
+      max-width: 680px;
+      margin: 18px auto 0 auto;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-next-lesson {
+      display: inline-block;
+      padding: 8px 16px;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e0;
+      border-radius: 4px;
+      color: #2b6cb0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .btn-next-lesson:hover {
+      background-color: #edf2f7;
+    }
+
+    /* Quiebre Tabletas */
+    @media screen and (max-width: 850px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+
+      .sidebar-column {
+        order: 2;
+      }
+    }
+
+    /* Quiebre Celulares */
+    @media screen and (max-width: 600px) {
+      .sub-bar-titulo-destacado {
+        font-size: 1.1rem;
+      }
+
+      .tango-hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .tango-hero-img img {
+        width: 120px;
+      }
+
+      .tango-pill {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior Institucional -->
+  <header class="top-bar-campus">
+    <div class="top-bar-inner">
+      <div class="top-bar-left">
+        <img src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/Campus_EMPA.png?updatedAt=1793014819517" alt="Logo EMPA">
+        <div>
+          <a href="index.html" class="institution-name">Escuela de Música Popular de Avellaneda</a>
+          <div class="breadcrumb-campus">
+            <a href="index.html">Virtuales</a> / La propuesta
+          </div>
+        </div>
+      </div>
+      <div class="top-bar-right">Vista Demo &middot; Aula Virtual</div>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal -->
+  <div class="main-layout">
+
+    <!-- Columna Principal de Lectura -->
+    <main class="content-column">
+      <div class="sub-bar-campus">
+        <div class="sub-bar-titulo-destacado">Un Tangazo, toque con quién toque...</div>
+      </div>
+
+      <h1 class="page-title-banner">La propuesta</h1>
+
+      <!-- Contenido de la Pantalla 1 -->
+      <div class="tango-card-wrapper">
+        <div class="tango-hero-grid">
+          <div class="tango-hero-img">
+            <img src="img/bailarines.png" alt="Ilustración de tango">
+          </div>
+          <div class="tango-hero-text">
+            <p class="tango-heading-main">¡Sale el primer tango del año!</p>
+            <p style="text-align: center;"><em>te toque con quién te toque...</em></p>
+            <p style="text-align: center;">Al continuar la virtual, conocerás con quién te toco y ¡que tangazo!</p>
+            <p style="text-align: center;">¿Como estudiarlo?</p>
+            <p>Decidilo vos, <em>o con quién te toque...</em></p>
+            <p style="text-align: center;">Utilizando cualquiera de los recursos disponibles de</p>
+          </div>
+        </div>
+
+        <p class="tango-highlight-materia">Canto Canciones II</p>
+        <p style="margin: 4px 0 8px 0; text-align: center;"><em>con sus</em></p>
+
+        <div class="tango-resources-row">
+          <p class="tango-pill"><em>&#183; Pistas, Partituras, Letras</em></p>
+          <p class="tango-pill"><em>&#183; Versiones</em></p>
+          <span class="tango-connector"><em>o</em></span>
+          <p class="tango-pill"><em>&#183; Complementos</em></p>
+        </div>
+
+        <div class="tango-closing-block">
+          <p style="margin: 8px 0 12px 0; text-align: left;">Y el proximo viernes,</p>
+          <p style="margin: 0 0 10px 0; text-align: center;">Te cantás ¡el tangazo!</p>
+          <p style="margin: 0 0 14px 0; text-align: right;"><em>Te toque con quién te toque...</em></p>
+          <p style="margin: 0; text-align: center; font-size: 1.25rem;"><i>¡ Empecemos ya!</i></p>
+        </div>
+      </div>
+
+      <div class="lesson-nav-bottom">
+        <a href="pagina2.html" class="btn-next-lesson">Siguiente: ¡El Tangazo de la Baldosa! &rarr;</a>
+      </div>
+    </main>
+
+    <!-- Índice Lateral Derecho Despejado -->
+    <aside class="sidebar-column" aria-label="Índice de la unidad">
+      <div class="sidebar-header">Un Tangazo, toque con quién toque...</div>
+      <ul class="sidebar-list">
+        <li>
+          <a href="index.html" class="active">
+            <span class="step-num">01</span>
+            <span>La propuesta</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina2.html">
+            <span class="step-num">02</span>
+            <span>¡El Tangazo de la Baldosa!</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina3.html">
+            <span class="step-num">03</span>
+            <span>Continuando el Tangazo</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina4.html">
+            <span class="step-num">04</span>
+            <span>El tangazo de la Cunita</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina5.html">
+            <span class="step-num">05</span>
+            <span>Continuando el Tangazo</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina6.html">
+            <span class="step-num">06</span>
+            <span>Malevaje</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina7.html">
+            <span class="step-num">07</span>
+            <span>Sur</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+  </div>
+
+  <!-- Firma Unificada -->
+  <footer class="lms-footer-credits">
+    Mariana Bresolin | Diseño y Desarrollo Pedagógico
+  </footer>
+
+</body>
+</html>

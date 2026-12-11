@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fuente: Malevaje — Biblioteca Virtual EMPA</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #333333;
+      background-color: #ffffff;
+      line-height: 1.5;
+    }
+
+    /* Barra Superior Institucional */
+    .top-bar-campus {
+      background-color: #b9dbe9;
+      border-bottom: 1px solid #a3c9db;
+      padding: 10px 20px;
+    }
+
+    .top-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar-left img {
+      height: 36px !important;
+      width: auto !important;
+      object-fit: contain;
+      display: block;
+    }
+
+    .institution-name {
+      color: #1a365d;
+      font-weight: bold;
+      font-size: 1.02rem;
+      text-decoration: none;
+    }
+
+    .breadcrumb-campus {
+      font-size: 0.85rem;
+      color: #4a5568;
+    }
+
+    .breadcrumb-campus a {
+      color: #2b6cb0;
+      text-decoration: none;
+    }
+
+    .breadcrumb-campus a:hover {
+      text-decoration: underline;
+    }
+
+    .top-bar-right {
+      font-size: 0.85rem;
+      color: #2d3748;
+      font-weight: 600;
+    }
+
+    /* Contenedor Centrado (Página Satélite sin Barra Lateral) */
+    .satellite-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .sub-bar-campus {
+      margin-bottom: 12px;
+      padding: 4px 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sub-bar-titulo-destacado {
+      color: #7c8895;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .btn-back-lesson {
+      display: inline-block;
+      padding: 6px 14px;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e0;
+      border-radius: 4px;
+      color: #2b6cb0;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .btn-back-lesson:hover {
+      background-color: #edf2f7;
+    }
+
+    .page-title-banner {
+      background-color: #f2f4f7;
+      padding: 12px 18px;
+      border-radius: 4px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #2d3748;
+      margin-bottom: 20px;
+    }
+
+    /* Ficha de Fuente (Biblioteca Virtual EMPA) */
+    .fuente-card {
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px;
+      background-color: #fff2cc;
+      color: #3f3f3f;
+      font-size: 0.938rem;
+      line-height: 1.4;
+      border-radius: 4px;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .fuente-header-grid {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      gap: 12px;
+      align-items: start;
+      margin-bottom: 14px;
+    }
+
+    .fuente-obra-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .fuente-obra-info img {
+      width: 95px;
+      max-width: 35%;
+      height: auto;
+      display: block;
+      border-radius: 2px;
+    }
+
+    .fuente-title {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: #3f3f3f;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .fuente-genre {
+      font-size: 0.85rem;
+      color: #808080;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .fuente-year {
+      font-size: 1.05rem;
+      color: #3f3f3f;
+      display: block;
+      margin-top: 8px;
+    }
+
+    .fuente-authors {
+      text-align: right;
+    }
+
+    .fuente-authors a {
+      color: #333333;
+      font-size: 1rem;
+      text-decoration: underline;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .fuente-authors a:last-child {
+      margin-bottom: 0;
+    }
+
+    .fuente-authors a:hover {
+      color: #2b6cb0;
+    }
+
+    .iframe-main-wrap {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    .iframe-main-wrap iframe {
+      width: 100%;
+      height: 440px;
+      display: block;
+      border: 0;
+      background-color: #ffffff;
+    }
+
+    .partituras-digitales-title {
+      margin: 8px 0 14px 0;
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #3f3f3f;
+      text-align: center;
+    }
+
+    .partituras-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .partitura-col-box p {
+      margin: 0 0 6px 0;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #3f3f3f;
+      text-align: center;
+    }
+
+    .partitura-col-box iframe {
+      width: 100%;
+      height: 480px;
+      display: block;
+      border: 0;
+      background-color: #ffffff;
+    }
+
+    /* Pie Institucional Unificado */
+    .lms-footer-credits {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #718096;
+      letter-spacing: 0.3px;
+      padding: 20px;
+      margin-top: 24px;
+      border-top: 1px solid #edf2f7;
+    }
+
+    @media screen and (max-width: 650px) {
+      .satellite-container {
+        padding: 14px;
+      }
+
+      .fuente-header-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .fuente-authors {
+        text-align: left;
+      }
+
+      .partituras-two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .iframe-main-wrap iframe,
+      .partitura-col-box iframe {
+        height: 380px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior Institucional -->
+  <header class="top-bar-campus">
+    <div class="top-bar-inner">
+      <div class="top-bar-left">
+        <img src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/Campus_EMPA.png?updatedAt=1793014819517" alt="Logo Campus EMPA">
+        <div>
+          <a href="index.html" class="institution-name">Escuela de Música Popular de Avellaneda</a>
+          <div class="breadcrumb-campus">
+            <a href="index.html">Campus Virtual</a> &raquo; Biblioteca Virtual EMPA &raquo; Fuente
+          </div>
+        </div>
+      </div>
+      <div class="top-bar-right">Biblioteca Virtual EMPA</div>
+    </div>
+  </header>
+
+  <main class="satellite-container">
+    <div class="sub-bar-campus">
+      <div class="sub-bar-titulo-destacado">Biblioteca Virtual EMPA &middot; Partitura Fuente</div>
+      <a href="pagina6.html" class="btn-back-lesson">&larr; Volver a Malevaje</a>
+    </div>
+
+    <h1 class="page-title-banner">Fuente: Malevaje (1928)</h1>
+
+    <div class="fuente-card">
+      <div class="fuente-header-grid">
+        <div class="fuente-obra-info">
+          <img src="img/malevaje.jpg" alt="Ilustración Malevaje">
+          <div>
+            <span class="fuente-title">Malevaje</span>
+            <span class="fuente-genre"><em>Tango canción</em></span>
+            <span class="fuente-year">Año 1928</span>
+          </div>
+        </div>
+        <div class="fuente-authors">
+          <a href="https://es.wikipedia.org/wiki/Enrique_Santos_Disc%C3%A9polo" target="_blank" rel="noopener noreferrer">Enrique Santos Discépolo</a>
+          <a href="https://es.wikipedia.org/wiki/Juan_de_Dios_Filiberto" target="_blank" rel="noopener noreferrer">Juan de Dios Filiberto</a>
+        </div>
+      </div>
+
+      <div class="iframe-main-wrap">
+        <iframe src="https://drive.google.com/file/d/1O-QyWsR_d1PrQsC4h07P80jASwWmdJI6/preview" title="Partitura original Malevaje" loading="lazy"></iframe>
+      </div>
+
+      <p class="partituras-digitales-title">Partituras Digitales para EMPA 2024</p>
+
+      <div class="partituras-two-col">
+        <div class="partitura-col-box">
+          <p>Canto y Piano</p>
+          <iframe src="https://drive.google.com/file/d/1k1cJEqs7NH-i5oNbKQKcvTUcXQ60PTnn/preview" title="Malevaje - Canto y Piano" loading="lazy"></iframe>
+        </div>
+        <div class="partitura-col-box">
+          <p>Melodía y Cifrado</p>
+          <iframe src="https://drive.google.com/file/d/1H6tevpwJyvTQhKhhy_bLBUZxF-dIIgVZ/preview" title="Malevaje - Melodía y Cifrado" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 20px;">
+      <a href="pagina6.html" class="btn-back-lesson">&larr; Volver a la clase: Malevaje</a>
+    </div>
+  </main>
+
+  <!-- Firma Unificada -->
+  <footer class="lms-footer-credits">
+    Mariana Bresolin | Diseño y Desarrollo Pedagógico
+  </footer>
+
+</body>
+</html>

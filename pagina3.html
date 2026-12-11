@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Continuando el Tangazo — Un Tangazo, toque con quién toque... | EMPA</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #333333;
+      background-color: #ffffff;
+      line-height: 1.5;
+    }
+
+    /* Barra Superior Institucional */
+    .top-bar-campus {
+      background-color: #b9dbe9;
+      border-bottom: 1px solid #a3c9db;
+      padding: 10px 20px;
+    }
+
+    .top-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar-left img {
+      height: 36px !important;
+      width: auto !important;
+      object-fit: contain;
+      display: block;
+    }
+
+    .institution-name {
+      color: #1a365d;
+      font-weight: bold;
+      font-size: 1.02rem;
+      text-decoration: none;
+    }
+
+    .breadcrumb-campus {
+      font-size: 0.85rem;
+      color: #4a5568;
+    }
+
+    .breadcrumb-campus a {
+      color: #2b6cb0;
+      text-decoration: none;
+    }
+
+    .breadcrumb-campus a:hover {
+      text-decoration: underline;
+    }
+
+    .top-bar-right {
+      font-size: 0.85rem;
+      color: #2d3748;
+      font-weight: 600;
+    }
+
+    /* Contenedor Principal (Contenido Izquierda + Índice Derecha) */
+    .main-layout {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .content-column {
+      min-width: 0;
+    }
+
+    /* Título Flotante de Unidad dentro de la Columna Principal */
+    .sub-bar-campus {
+      margin-bottom: 12px;
+      padding: 4px 2px;
+    }
+
+    .sub-bar-titulo-destacado {
+      color: #7c8895;
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Franja Gris de Título de Lección */
+    .page-title-banner {
+      background-color: #f2f4f7;
+      padding: 12px 18px;
+      border-radius: 4px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #2d3748;
+      margin-bottom: 20px;
+    }
+
+    /* Índice Lateral Derecho Despejado */
+    .sidebar-column {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      height: fit-content;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      background-color: #f1f5f9;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      font-weight: bold;
+      font-size: 0.95rem;
+      color: #1e293b;
+      white-space: normal;
+      line-height: 1.3;
+    }
+
+    .sidebar-list {
+      list-style: none;
+    }
+
+    .sidebar-list li {
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .sidebar-list li:last-child {
+      border-bottom: none;
+    }
+
+    .sidebar-list a {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      text-decoration: none;
+      color: #4a5568;
+      font-size: 0.9rem;
+      line-height: 1.35;
+      transition: background-color 0.15s ease;
+    }
+
+    .sidebar-list a:hover {
+      background-color: #f8fafc;
+    }
+
+    .sidebar-list a.active {
+      background-color: #ebf8ff;
+      color: #2b6cb0;
+      font-weight: bold;
+      border-left: 3px solid #3182ce;
+      padding-left: 11px;
+    }
+
+    .step-num {
+      font-size: 0.8rem;
+      color: #718096;
+      font-weight: bold;
+      min-width: 20px;
+      padding-top: 1px;
+    }
+
+    .sidebar-list a.active .step-num {
+      color: #2b6cb0;
+    }
+
+    /* Bloque de Contenido Emulado (Página 3: Continuando el Tangazo) */
+    .actividad-wrapper {
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      border: 1px solid #bfb6a6;
+      border-radius: 6px;
+      overflow: hidden;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    .actividad-top-panel {
+      background-color: #f7f2e4;
+      padding: 16px;
+      color: #333333;
+      line-height: 1.5;
+      font-size: 1rem;
+    }
+
+    .actividad-hero-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+
+    .actividad-hero-img {
+      text-align: center;
+    }
+
+    .actividad-hero-img img {
+      width: 140px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .actividad-hero-text p {
+      margin: 0 0 8px 0;
+    }
+
+    .actividad-hero-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    .actividad-hero-text ul {
+      margin: 0 0 8px 0;
+      padding-left: 24px;
+    }
+
+    .actividad-hero-text li {
+      margin-bottom: 4px;
+    }
+
+    .actividad-steps-second {
+      border-top: 1px solid #e6dec8;
+      padding-top: 10px;
+    }
+
+    .actividad-steps-second p {
+      margin: 0 0 8px 0;
+    }
+
+    .actividad-steps-second p:last-child {
+      margin-bottom: 0;
+    }
+
+    .ref-badge {
+      background-color: #d9d2c5;
+      color: #333333;
+      border: 1px solid #bfb6a6;
+      padding: 0 6px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      vertical-align: super;
+      border-radius: 2px;
+    }
+
+    /* Bloque Inferior de Entrega + Botón Crédito Asincrónico */
+    .actividad-submit-bar {
+      background-color: #d9d2c5;
+      border-top: 1px solid #bfb6a6;
+      display: grid;
+      grid-template-columns: 1fr 110px;
+      align-items: stretch;
+    }
+
+    .actividad-submit-info {
+      padding: 14px 16px;
+      color: #333333;
+      line-height: 1.45;
+    }
+
+    .actividad-submit-title {
+      margin: 0 0 10px 0;
+      font-size: 1.15rem;
+      font-weight: bold;
+    }
+
+    .actividad-submit-info ul {
+      margin: 0 0 12px 0;
+      padding-left: 22px;
+      font-size: 0.95rem;
+    }
+
+    .actividad-submit-info li {
+      margin-bottom: 4px;
+    }
+
+    .ref-num-plain {
+      font-size: 0.75rem;
+      font-weight: bold;
+      vertical-align: super;
+    }
+
+    .actividad-submit-note {
+      margin: 0;
+      text-align: center;
+      font-style: italic;
+      font-size: 0.93rem;
+    }
+
+    .credito-asincronico-btn {
+      background-color: #ffffff;
+      border: none;
+      border-left: 1px solid #bfb6a6;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #4a5568;
+      font-family: inherit;
+      font-size: 0.75rem;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .credito-asincronico-btn:hover,
+    .credito-asincronico-btn:focus {
+      background-color: #f8fafc;
+      color: #2b6cb0;
+    }
+
+    .credito-asincronico-btn img {
+      width: 60px;
+      height: 60px;
+      display: block;
+      margin: 0 auto 6px auto;
+      object-fit: contain;
+    }
+
+    .credito-hint {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.68rem;
+      color: #2b6cb0;
+      text-decoration: underline;
+    }
+
+    /* Ventana Modal Responsiva (PC + Celular) */
+    .credito-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: rgba(15, 23, 42, 0.55);
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .credito-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .credito-modal-card {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 540px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e0;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      animation: modalFadeIn 0.18s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .credito-modal-header {
+      background-color: #b9dbe9;
+      border-bottom: 1px solid #a3c9db;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .credito-modal-title {
+      font-size: 1.02rem;
+      font-weight: bold;
+      color: #1a365d;
+      margin: 0;
+    }
+
+    .credito-modal-close {
+      background: #ffffff;
+      border: 1px solid #94b8c8;
+      color: #1a365d;
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .credito-modal-close:hover {
+      background-color: #edf2f7;
+    }
+
+    .credito-modal-body {
+      padding: 18px 20px;
+      color: #333333;
+      font-size: 0.96rem;
+      line-height: 1.55;
+    }
+
+    .credito-modal-intro {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .credito-modal-intro img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .credito-modal-body p {
+      margin: 0 0 12px 0;
+    }
+
+    .credito-modal-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .credito-color-highlight {
+      background-color: #b8b8b8;
+      color: #ffffff;
+      font-weight: bold;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .credito-modal-footer {
+      background-color: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      padding: 10px 16px;
+      text-align: right;
+    }
+
+    .btn-modal-ok {
+      background-color: #2b6cb0;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 7px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-modal-ok:hover {
+      background-color: #2c5282;
+    }
+
+    /* Navegación Inferior Anterior / Siguiente */
+    .lesson-nav-bottom {
+      max-width: 680px;
+      margin: 18px auto 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-lesson-nav {
+      display: inline-block;
+      padding: 8px 16px;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e0;
+      border-radius: 4px;
+      color: #2b6cb0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .btn-lesson-nav:hover {
+      background-color: #edf2f7;
+    }
+
+    /* Pie Institucional Unificado */
+    .lms-footer-credits {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #718096;
+      letter-spacing: 0.3px;
+      padding: 20px;
+      margin-top: 24px;
+      border-top: 1px solid #edf2f7;
+    }
+
+    /* Quiebre Tabletas */
+    @media screen and (max-width: 850px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+
+      .sidebar-column {
+        order: 2;
+      }
+    }
+
+    /* Quiebre Celulares */
+    @media screen and (max-width: 600px) {
+      .sub-bar-titulo-destacado {
+        font-size: 1.1rem;
+      }
+
+      .actividad-hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .actividad-hero-img img {
+        width: 120px;
+      }
+
+      .actividad-submit-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .credito-asincronico-btn {
+        border-left: none;
+        border-top: 1px solid #bfb6a6;
+        flex-direction: row;
+        gap: 10px;
+        padding: 10px;
+        width: 100%;
+      }
+
+      .credito-asincronico-btn img {
+        margin: 0;
+        width: 44px;
+        height: 44px;
+      }
+
+      .credito-modal-intro {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior Institucional -->
+  <header class="top-bar-campus">
+    <div class="top-bar-inner">
+      <div class="top-bar-left">
+        <img src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/Campus_EMPA.png?updatedAt=1793014819517" alt="Logo EMPA">
+        <div>
+          <a href="index.html" class="institution-name">Escuela de Música Popular de Avellaneda</a>
+          <div class="breadcrumb-campus">
+            <a href="index.html">Virtuales</a> / Continuando el tangazo
+          </div>
+        </div>
+      </div>
+      <div class="top-bar-right">Vista Demo &middot; Aula Virtual</div>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal -->
+  <div class="main-layout">
+
+    <!-- Columna Principal de Lectura -->
+    <main class="content-column">
+      <div class="sub-bar-campus">
+        <div class="sub-bar-titulo-destacado">Un Tangazo, toque con quién toque...</div>
+      </div>
+
+      <h1 class="page-title-banner">Continuando el Tangazo</h1>
+
+      <!-- Contenido de la Pantalla 3 -->
+      <div class="actividad-wrapper">
+        <div class="actividad-top-panel">
+          <div class="actividad-hero-grid">
+            <div class="actividad-hero-img">
+              <img src="img/baldosa.png" alt="Ilustración de La Baldosa">
+            </div>
+            <div class="actividad-hero-text">
+              <p>1. Estudiá la sección B con el método que prefieras y cuando sale</p>
+              <p>2. Entrená cantar todo el tango de punta a punta hasta el final</p>
+              <p style="margin-bottom: 4px;">3. Distribuí los versos con tu compa baldosa considerando</p>
+              <ul>
+                <li>cantar como solista y en dúo</li>
+                <li>con participaciones equitativas</li>
+              </ul>
+              <p>4. marcá sobre la letra las intervenciones solistas y conjuntas <span class="ref-badge">1</span></p>
+              <p>5. entrená tus intervenciones con pista cantando solo tus partes</p>
+            </div>
+          </div>
+
+          <div class="actividad-steps-second">
+            <p>6. Grabá tu intepretación omitiendo los sectores solistas de tu pareja</p>
+            <p>7. envíasela con tu voz grabada para que pueda entrenar <span class="ref-badge">2</span></p>
+            <p>8. estudiá cantar sobre la grabación que envió tu compa</p>
+            <p>8. grabá tu parte cantando sobre tu audio compa <span class="ref-badge">3</span></p>
+          </div>
+        </div>
+
+        <div class="actividad-submit-bar">
+          <div class="actividad-submit-info">
+            <p class="actividad-submit-title">Envía desde el botón verde "realizar actividad"</p>
+            <ul>
+              <li>foto o doc con las participaciones indicadas por versos <span class="ref-num-plain">1</span></li>
+              <li>el audio que con voz realizado para que entrene tu pareja dúo <span class="ref-num-plain">2</span></li>
+              <li>el audio final grabado sobre la voz de tu pareja dúo <span class="ref-num-plain">3</span></li>
+            </ul>
+            <p class="actividad-submit-note">Finalmente, comentá en el cuerpo del mensaje como resultó realizar la actividad: vicisitudes y soluciones a las distintas instancias..</p>
+          </div>
+          <button type="button" class="credito-asincronico-btn" id="btnAbrirCredito" aria-haspopup="dialog" aria-controls="modalCredito">
+            <img src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Didacticos/credito.png" alt="Crédito Asincrónico" width="60" height="60">
+            <span>Crédito<br>Asincrónico<span class="credito-hint">¿Qué es?</span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="lesson-nav-bottom">
+        <a href="pagina2.html" class="btn-lesson-nav">&larr; Anterior: ¡El Tangazo de la Baldosa!</a>
+        <a href="pagina4.html" class="btn-lesson-nav">Siguiente: El tangazo de la Cunita &rarr;</a>
+      </div>
+    </main>
+
+    <!-- Índice Lateral Derecho Despejado -->
+    <aside class="sidebar-column" aria-label="Índice de la unidad">
+      <div class="sidebar-header">Un Tangazo, toque con quién toque...</div>
+      <ul class="sidebar-list">
+        <li>
+          <a href="index.html">
+            <span class="step-num">01</span>
+            <span>La propuesta</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina2.html">
+            <span class="step-num">02</span>
+            <span>¡El Tangazo de la Baldosa!</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina3.html" class="active">
+            <span class="step-num">03</span>
+            <span>Continuando el Tangazo</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina4.html">
+            <span class="step-num">04</span>
+            <span>El tangazo de la Cunita</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina5.html">
+            <span class="step-num">05</span>
+            <span>Continuando el Tangazo</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina6.html">
+            <span class="step-num">06</span>
+            <span>Malevaje</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina7.html">
+            <span class="step-num">07</span>
+            <span>Sur</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+  </div>
+
+  <!-- Ventana Emergente (Popup / Modal Responsivo) -->
+  <div class="credito-modal-backdrop" id="modalCredito" role="dialog" aria-modal="true" aria-labelledby="tituloModalCredito">
+    <div class="credito-modal-card">
+      <div class="credito-modal-header">
+        <h2 class="credito-modal-title" id="tituloModalCredito">¿Qué son los créditos por intervenciones?</h2>
+        <button type="button" class="credito-modal-close" id="btnCerrarCredito" aria-label="Cerrar ventana">&times;</button>
+      </div>
+      <div class="credito-modal-body">
+        <div class="credito-modal-intro">
+          <img src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Didacticos/credito.png" alt="Ícono Crédito por intervenciones">
+          <p style="margin: 0;">Los créditos por intervenciones son unidades de valor que suman al puntaje asincrónico del Cuatrimestre.</p>
+        </div>
+        <p>Pertenecen a unidades Virtuales y están explícitamente identificadas con su ícono, <span class="credito-color-highlight">color</span> y texto que lo aclara.</p>
+        <p>Como toda Virtual, son de libre realización, no obligatorias y solo suman puntaje sin restar en ningún caso.</p>
+      </div>
+      <div class="credito-modal-footer">
+        <button type="button" class="btn-modal-ok" id="btnOkCredito">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firma Unificada -->
+  <footer class="lms-footer-credits">
+    Mariana Bresolin | Diseño y Desarrollo Pedagógico
+  </footer>
+
+  <script>
+    (function () {
+      var btnAbrir = document.getElementById('btnAbrirCredito');
+      var modal = document.getElementById('modalCredito');
+      var btnCerrar = document.getElementById('btnCerrarCredito');
+      var btnOk = document.getElementById('btnOkCredito');
+
+      function abrirModal() {
+        modal.classList.add('is-open');
+        btnCerrar.focus();
+      }
+
+      function cerrarModal() {
+        modal.classList.remove('is-open');
+        btnAbrir.focus();
+      }
+
+      btnAbrir.addEventListener('click', abrirModal);
+      btnCerrar.addEventListener('click', cerrarModal);
+      btnOk.addEventListener('click', cerrarModal);
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+          cerrarModal();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          cerrarModal();
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

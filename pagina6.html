@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Malevaje — Un Tangazo, toque con quién toque... | EMPA</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #333333;
+      background-color: #ffffff;
+      line-height: 1.5;
+    }
+
+    /* Barra Superior Institucional */
+    .top-bar-campus {
+      background-color: #b9dbe9;
+      border-bottom: 1px solid #a3c9db;
+      padding: 10px 20px;
+    }
+
+    .top-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar-left img {
+      height: 36px !important;
+      width: auto !important;
+      object-fit: contain;
+      display: block;
+    }
+
+    .institution-name {
+      color: #1a365d;
+      font-weight: bold;
+      font-size: 1.02rem;
+      text-decoration: none;
+    }
+
+    .breadcrumb-campus {
+      font-size: 0.85rem;
+      color: #4a5568;
+    }
+
+    .breadcrumb-campus a {
+      color: #2b6cb0;
+      text-decoration: none;
+    }
+
+    .breadcrumb-campus a:hover {
+      text-decoration: underline;
+    }
+
+    .top-bar-right {
+      font-size: 0.85rem;
+      color: #2d3748;
+      font-weight: 600;
+    }
+
+    /* Contenedor Principal (Contenido Izquierda + Índice Derecha) */
+    .main-layout {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .content-column {
+      min-width: 0;
+    }
+
+    /* Título Flotante de Unidad dentro de la Columna Principal */
+    .sub-bar-campus {
+      margin-bottom: 12px;
+      padding: 4px 2px;
+    }
+
+    .sub-bar-titulo-destacado {
+      color: #7c8895;
+      font-size: 1.35rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Franja Gris de Título de Lección */
+    .page-title-banner {
+      background-color: #f2f4f7;
+      padding: 12px 18px;
+      border-radius: 4px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #2d3748;
+      margin-bottom: 20px;
+    }
+
+    /* Índice Lateral Derecho Despejado */
+    .sidebar-column {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      height: fit-content;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      background-color: #f1f5f9;
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      font-weight: bold;
+      font-size: 0.95rem;
+      color: #1e293b;
+      white-space: normal;
+      line-height: 1.3;
+    }
+
+    .sidebar-list {
+      list-style: none;
+    }
+
+    .sidebar-list li {
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .sidebar-list li:last-child {
+      border-bottom: none;
+    }
+
+    .sidebar-list a {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      text-decoration: none;
+      color: #4a5568;
+      font-size: 0.9rem;
+      line-height: 1.35;
+      transition: background-color 0.15s ease;
+    }
+
+    .sidebar-list a:hover {
+      background-color: #f8fafc;
+    }
+
+    .sidebar-list a.active {
+      background-color: #ebf8ff;
+      color: #2b6cb0;
+      font-weight: bold;
+      border-left: 3px solid #3182ce;
+      padding-left: 11px;
+    }
+
+    .step-num {
+      font-size: 0.8rem;
+      color: #718096;
+      font-weight: bold;
+      min-width: 20px;
+      padding-top: 1px;
+    }
+
+    .sidebar-list a.active .step-num {
+      color: #2b6cb0;
+    }
+
+    /* Bloque de Contenido Emulado (Página 6: Malevaje) */
+    .repertorio-wrapper {
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+      color: #333333;
+      font-size: 0.95rem;
+      line-height: 1.35;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    /* Cabecera Superior de la Obra */
+    .obra-header-grid {
+      display: grid;
+      grid-template-columns: 44% 56%;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0 12px 0;
+    }
+
+    .obra-title-block {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .obra-num-badge {
+      display: inline-block;
+      padding: 2px 11px;
+      background-color: #fff2cc;
+      color: #808080;
+      font-size: 1.5rem;
+      font-weight: bold;
+      border-radius: 3px;
+    }
+
+    .obra-name {
+      font-size: 1.25rem;
+      color: #333333;
+    }
+
+    .obra-anchor-link {
+      font-size: 0.78rem;
+      color: #2b6cb0;
+      text-decoration: underline;
+    }
+
+    .obra-right-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .obra-authors-stack {
+      font-size: 0.938rem;
+      line-height: 1.3rem;
+      min-width: 200px;
+    }
+
+    .obra-authors-stack p {
+      margin: 0;
+    }
+
+    .obra-authors-stack a,
+    .obra-links-block a {
+      color: #333333;
+      text-decoration: underline;
+    }
+
+    .obra-authors-stack a:hover,
+    .obra-links-block a:hover {
+      color: #2b6cb0;
+    }
+
+    .obra-links-block {
+      text-align: right;
+      font-size: 0.92rem;
+    }
+
+    /* Contenedor Deslizable para Tablas */
+    .tabla-scroll-container {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 4px;
+    }
+
+    .tabla-tonalidades {
+      table-layout: fixed;
+      width: 100%;
+      min-width: 600px;
+      border-collapse: collapse;
+      background-color: #fff2cc;
+      font-size: 0.72rem;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .tabla-tonalidades a {
+      color: #2766cc;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .tabla-tonalidades a.link-web-gris {
+      color: #808080;
+    }
+
+    /* Separador y Ancla de Versiones */
+    .versiones-anchor {
+      padding-top: 48px;
+      margin-top: 24px;
+      border-top: 1px dashed #e2e8f0;
+    }
+
+    .versiones-header-grid {
+      display: grid;
+      grid-template-columns: 47% 53%;
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: start;
+    }
+
+    .versiones-left-table,
+    .versiones-right-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .versiones-left-table a,
+    .versiones-right-table a {
+      color: #333333;
+      text-decoration: underline;
+    }
+
+    .versiones-left-table a:hover,
+    .versiones-right-table a:hover {
+      color: #2b6cb0;
+    }
+
+    .num-pill-round {
+      display: inline-block;
+      padding: 4px 11px 3px;
+      border-radius: 45px;
+      background-color: #fff2cc;
+      color: #808080;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .tabla-versiones {
+      table-layout: fixed;
+      width: 100%;
+      min-width: 440px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background-color: #fff2cc;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .tabla-versiones tr {
+      border-bottom: 1px solid #f2e1ad;
+    }
+
+    .tabla-versiones tr:last-child {
+      border-bottom: none;
+    }
+
+    .tabla-versiones a {
+      color: #2766cc;
+      text-decoration: underline;
+    }
+
+    .tabla-versiones td:first-child a {
+      color: #333333;
+    }
+
+    .tabla-versiones td:first-child a:hover {
+      color: #2766cc;
+    }
+
+    /* Navegación Inferior Anterior / Siguiente */
+    .lesson-nav-bottom {
+      max-width: 800px;
+      margin: 22px auto 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-lesson-nav {
+      display: inline-block;
+      padding: 8px 16px;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e0;
+      border-radius: 4px;
+      color: #2b6cb0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .btn-lesson-nav:hover {
+      background-color: #edf2f7;
+    }
+
+    /* Pie Institucional Unificado */
+    .lms-footer-credits {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #718096;
+      letter-spacing: 0.3px;
+      padding: 20px;
+      margin-top: 24px;
+      border-top: 1px solid #edf2f7;
+    }
+
+    /* Quiebre Tabletas */
+    @media screen and (max-width: 850px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+
+      .sidebar-column {
+        order: 2;
+      }
+    }
+
+    /* Quiebre Celulares */
+    @media screen and (max-width: 600px) {
+      .sub-bar-titulo-destacado {
+        font-size: 1.1rem;
+      }
+
+      .obra-header-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .obra-right-meta {
+        justify-content: flex-start;
+      }
+
+      .obra-links-block {
+        text-align: left;
+      }
+
+      .versiones-header-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior Institucional -->
+  <header class="top-bar-campus">
+    <div class="top-bar-inner">
+      <div class="top-bar-left">
+        <img src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/Campus_EMPA.png?updatedAt=1793014819517" alt="Logo EMPA">
+        <div>
+          <a href="index.html" class="institution-name">Escuela de Música Popular de Avellaneda</a>
+          <div class="breadcrumb-campus">
+            <a href="index.html">Virtuales</a> / Malevaje
+          </div>
+        </div>
+      </div>
+      <div class="top-bar-right">Vista Demo &middot; Aula Virtual</div>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal -->
+  <div class="main-layout">
+
+    <!-- Columna Principal de Lectura -->
+    <main class="content-column">
+      <div class="sub-bar-campus">
+        <div class="sub-bar-titulo-destacado">Un Tangazo, toque con quién toque...</div>
+      </div>
+
+      <h1 class="page-title-banner">Malevaje</h1>
+
+      <!-- Contenido de la Pantalla 6 -->
+      <div class="repertorio-wrapper">
+
+        <!-- Cabecera Superior de la Obra -->
+        <div class="obra-header-grid">
+          <div class="obra-title-block">
+            <span class="obra-num-badge">06</span>
+            <span class="obra-name">Malevaje</span>
+            <a class="obra-anchor-link" href="#versiones">Versiones</a>
+          </div>
+          <div class="obra-right-meta">
+            <div class="obra-authors-stack">
+              <p style="text-align: left; margin-bottom: 2px;"><a href="https://es.wikipedia.org/wiki/Enrique_Santos_Disc%C3%A9polo" target="_blank" rel="noopener noreferrer">Enrique Santos Discépolo</a></p>
+              <p style="text-align: right;"><a href="https://es.wikipedia.org/wiki/Juan_de_Dios_Filiberto" target="_blank" rel="noopener noreferrer">Juan de Dios Filiberto</a></p>
+            </div>
+            <div class="obra-links-block">
+              <a href="https://docs.google.com/document/d/13SLp8vGlWWBgmDFeFNEEhTWrdqhnMPSk5x5Os6vXLTw/edit" target="_blank" rel="noopener noreferrer">Letra</a><br>
+              <a href="fuente_malevaje.html">Fuente</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabla de Pistas, Partituras y MIDI -->
+        <div class="tabla-scroll-container">
+          <table class="tabla-tonalidades" border="0" cellspacing="0">
+            <tbody>
+              <tr style="height: 26px;">
+                <td style="width: 50%; color: #2766cc; font-weight: bold;" colspan="3" bgcolor="#fff7e0">Pistas</td>
+                <td style="width: 50%; color: #2766cc; font-weight: bold;" colspan="5" bgcolor="#ffedb7">Partituras</td>
+              </tr>
+              <tr style="height: 28px;">
+                <td colspan="3" bgcolor="#fff7e0">
+                  <img style="width: 24px; height: 24px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/pistas.png" alt="Pistas" width="24" height="24">
+                </td>
+                <td style="width: 30%;" colspan="3" bgcolor="#ffedb7">
+                  <img style="width: 24px; height: 24px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Instrumentos/partitura_musical_azul.png" alt="Partituras" width="24" height="24">
+                </td>
+                <td style="width: 20%; color: #2766cc; font-weight: bold;" colspan="2" bgcolor="#ffe7a1">MIDI</td>
+              </tr>
+              <tr>
+                <td style="width: 17%; padding: 4px 2px; vertical-align: middle;" bgcolor="#fff7e0">
+                  <img style="width: 24px; height: 24px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Instrumentos/guitarra_azul.png" alt="Guitarra" width="24" height="24">
+                  <img style="width: 14px; height: 14px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/metronomo.png" alt="Metrónomo" width="14" height="14">
+                  <span style="display: inline-block; white-space: nowrap;">ppm100</span>
+                </td>
+                <td style="width: 17%; padding: 4px 2px; vertical-align: middle;" bgcolor="#fff7e0">
+                  <img style="width: 24px; height: 24px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Instrumentos/guitarra_azul.png" alt="Guitarra" width="24" height="24">
+                  <img style="width: 14px; height: 14px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/metronomo.png" alt="Metrónomo" width="14" height="14">
+                  <span style="display: inline-block; white-space: nowrap;">ppm110</span>
+                </td>
+                <td style="width: 16%; padding: 4px 2px; color: #2766cc; vertical-align: middle;" bgcolor="#fff7e0">
+                  <img style="width: 22px; height: 22px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Instrumentos/trio_acustico.png" alt="Trío Acústico" width="22" height="22">
+                  <span style="display: inline-block; white-space: nowrap;">Carli</span>
+                </td>
+                <td style="width: 10%; padding: 4px 2px; color: #2766cc; vertical-align: middle;" bgcolor="#ffedb7">Ed Korn</td>
+                <td style="width: 10%;" bgcolor="#ffedb7">&nbsp;</td>
+                <td style="width: 10%;" bgcolor="#ffedb7">&nbsp;</td>
+                <td style="width: 10%; padding: 4px 2px; color: #2766cc; vertical-align: middle;" bgcolor="#ffe7a1">
+                  <span style="font-size: 0.6rem; display: inline-block;">Archivo</span>
+                  <img style="width: 18px; height: 18px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/muse3.png" alt="Archivo MIDI" width="18" height="18">
+                </td>
+                <td style="width: 10%; padding: 4px 2px; color: #808080; vertical-align: middle;" bgcolor="#ffe7a1">
+                  <span style="font-size: 0.6rem; display: inline-block;">web</span>
+                  <img style="width: 20px; height: 20px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/muse4_en-web.png?updatedAt=1795604723943" alt="MuseScore Web" width="20" height="20">
+                </td>
+              </tr>
+              <tr style="height: 24px; white-space: nowrap;">
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1GHY-gVn719kuyd3O193UXpAtT0Ee81KK/view" target="_blank" rel="noopener noreferrer">Bm</a></td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1iaPUP5yte8M7eC0OjesMxGcc2nvzKcZ4/view" target="_blank" rel="noopener noreferrer">Bm</a></td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/10uJt_SzdKLUHnST8SLev130AUG5zmEmO/view" target="_blank" rel="noopener noreferrer">Bm</a></td>
+                <td bgcolor="#ffedb7"><a href="https://drive.google.com/file/d/1H6tevpwJyvTQhKhhy_bLBUZxF-dIIgVZ/view" target="_blank" rel="noopener noreferrer">Bm</a></td>
+                <td colspan="2" bgcolor="#ffedb7">&nbsp;</td>
+                <td bgcolor="#ffe7a1"><a href="https://drive.google.com/file/d/1ZLq19_7nbg2o6phhIlOaGimXtDG8_lb8/view" target="_blank" rel="noopener noreferrer">Bm</a></td>
+                <td bgcolor="#ffe7a1"><a class="link-web-gris" href="https://musescore.com/user/46363721/scores/21380749/s/jDbH3r" target="_blank" rel="noopener noreferrer">Bm</a></td>
+              </tr>
+              <tr style="height: 24px; white-space: nowrap;">
+                <td colspan="2" bgcolor="#fff7e0">&nbsp;</td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/11exKWblmJNnO8sUfZ5XXqxwoBS2tP9Ow/view" target="_blank" rel="noopener noreferrer">B♭m</a></td>
+                <td colspan="3" bgcolor="#ffedb7">&nbsp;</td>
+                <td colspan="2" bgcolor="#ffe7a1">&nbsp;</td>
+              </tr>
+              <tr style="height: 24px; white-space: nowrap;">
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1BPYVxw4IJ5DeW0GikORkb4Al2a8T9keT/view" target="_blank" rel="noopener noreferrer">Am</a></td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1TyZFpDlwxroZbai3ZbaVUVxV9hTL0Vdw/view" target="_blank" rel="noopener noreferrer">Am</a></td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1BMaE8Y61y95MyandyHN2uGtysS8NFLST/view" target="_blank" rel="noopener noreferrer">Am</a></td>
+                <td colspan="3" bgcolor="#ffedb7">&nbsp;</td>
+                <td colspan="2" bgcolor="#ffe7a1">&nbsp;</td>
+              </tr>
+              <tr style="height: 24px; white-space: nowrap;">
+                <td colspan="2" bgcolor="#fff7e0">&nbsp;</td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1iAAAylPOpWXG-DG23zUatCczPgEu5Eib/view" target="_blank" rel="noopener noreferrer">G#m</a></td>
+                <td colspan="3" bgcolor="#ffedb7">&nbsp;</td>
+                <td colspan="2" bgcolor="#ffe7a1">&nbsp;</td>
+              </tr>
+              <tr style="height: 24px; white-space: nowrap;">
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1nLPKqM9t2LeDe7aIq6kaaODJ88dG1m08/view" target="_blank" rel="noopener noreferrer">Gm</a></td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1u2klo3sDIe466qsceZaZKMZFPlKKYtXE/view" target="_blank" rel="noopener noreferrer">Gm</a></td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1gQqm49xNQAXm1HsJQ7RGBB6CIOM3Fx3X/view" target="_blank" rel="noopener noreferrer">Gm</a></td>
+                <td bgcolor="#ffedb7"><a href="https://drive.google.com/file/d/1vBbuaPJeMYLiZbyxV_gA6uK2CDvDMqgW/view" target="_blank" rel="noopener noreferrer">Gm</a></td>
+                <td colspan="2" bgcolor="#ffedb7">&nbsp;</td>
+                <td bgcolor="#ffe7a1"><a href="https://drive.google.com/file/d/1TXyeLcpwC5Yxt_urCSaFfWmuXHuQIgIW/view" target="_blank" rel="noopener noreferrer">Gm</a></td>
+                <td bgcolor="#ffe7a1"><a class="link-web-gris" href="https://musescore.com/user/46363721/scores/21381280/s/aTDyEE" target="_blank" rel="noopener noreferrer">Gm</a></td>
+              </tr>
+              <tr style="height: 24px; white-space: nowrap;">
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1x-sx01LdurYM9_FfqFzqIhs8tI7IYzqU/view" target="_blank" rel="noopener noreferrer">F#m</a></td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1c2n-pUMUPwdDIGMmUm1LMJ5rJoP0j3b7/view" target="_blank" rel="noopener noreferrer">F#m</a></td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1RLpfgij-yTJKHxMJ9L65JAERIClS6Qdo/view" target="_blank" rel="noopener noreferrer">F#m</a></td>
+                <td bgcolor="#ffedb7"><a href="https://drive.google.com/file/d/1JnP3qxOyMzluU1TYZ_qxJ2Wt40pUP54O/view" target="_blank" rel="noopener noreferrer">F♯m</a></td>
+                <td colspan="2" bgcolor="#ffedb7">&nbsp;</td>
+                <td bgcolor="#ffe7a1"><a href="https://drive.google.com/file/d/1PIvUe3qWFXitZIEiJ3LVlANgW_4DF2Zj/view" target="_blank" rel="noopener noreferrer">F♯m</a></td>
+                <td bgcolor="#ffe7a1"><a class="link-web-gris" href="https://musescore.com/user/46363721/scores/21381103/s/dEo6gK" target="_blank" rel="noopener noreferrer">F♯m</a></td>
+              </tr>
+              <tr style="height: 24px; white-space: nowrap;">
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1RsjhukWaAHHTgP0bPJNko1oB3HnOq3uJ/view" target="_blank" rel="noopener noreferrer">Fm</a></td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1Nrbq47fmQv9NtMNWC6aftlY6yxCobMm7/view" target="_blank" rel="noopener noreferrer">Fm</a></td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1dhbeEubVviiyT7mN0Zo4zIrPkjUzAteP/view" target="_blank" rel="noopener noreferrer">Fm</a></td>
+                <td colspan="3" bgcolor="#ffedb7">&nbsp;</td>
+                <td colspan="2" bgcolor="#ffe7a1">&nbsp;</td>
+              </tr>
+              <tr style="height: 24px; white-space: nowrap;">
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1A_YGv10hksTtCDHXbx2d-7-rOM5MbMKY/view" target="_blank" rel="noopener noreferrer">Em</a></td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1ONz0rsA8EmIfJcWTluYkTqrrvucI9pQT/view" target="_blank" rel="noopener noreferrer">Em</a></td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1NKSzo-UDSjdYst-LpMG5Dn0HoylTjrno/view" target="_blank" rel="noopener noreferrer">Em</a></td>
+                <td colspan="3" bgcolor="#ffedb7">&nbsp;</td>
+                <td colspan="2" bgcolor="#ffe7a1">&nbsp;</td>
+              </tr>
+              <tr style="height: 24px; white-space: nowrap;">
+                <td colspan="2" bgcolor="#fff7e0">&nbsp;</td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/12vuX-QOA2K5ah0YXQaNIU1_AiWFE_nSc/view" target="_blank" rel="noopener noreferrer">D♯m</a></td>
+                <td colspan="3" bgcolor="#ffedb7">&nbsp;</td>
+                <td colspan="2" bgcolor="#ffe7a1">&nbsp;</td>
+              </tr>
+              <tr style="height: 24px; white-space: nowrap;">
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1wItZ0H3mPtptyvXrNvUKRa9frzA5i033/view" target="_blank" rel="noopener noreferrer">Dm</a></td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1dijZZEApY1AjBkFBFbbKLZXAnKY68uo_/view" target="_blank" rel="noopener noreferrer">Dm</a></td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1ulsxSAZ0Iq4mZaRjkQMtUFZ125mwOLoO/view" target="_blank" rel="noopener noreferrer">Dm</a></td>
+                <td colspan="3" bgcolor="#ffedb7">&nbsp;</td>
+                <td colspan="2" bgcolor="#ffe7a1">&nbsp;</td>
+              </tr>
+              <tr style="height: 24px; white-space: nowrap;">
+                <td colspan="2" bgcolor="#fff7e0">&nbsp;</td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1pWyAliXZKf7hgUFQzfrBvEwfRzty_0G-/view" target="_blank" rel="noopener noreferrer">C♯m</a></td>
+                <td colspan="3" bgcolor="#ffedb7">&nbsp;</td>
+                <td colspan="2" bgcolor="#ffe7a1">&nbsp;</td>
+              </tr>
+              <tr style="height: 24px; white-space: nowrap;">
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1PYDxsg9JuV0CLXDYmtzk1UsjE-qRfx0w/view" target="_blank" rel="noopener noreferrer">Cm</a></td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1i_r7NirBIdZsUmQ3ug-red0H2ID_lGQP/view" target="_blank" rel="noopener noreferrer">Cm</a></td>
+                <td bgcolor="#fff7e0"><a href="https://drive.google.com/file/d/1PS7M2E7eI51vwipDBSSNNJcUKn5F4wgW/view" target="_blank" rel="noopener noreferrer">Cm</a></td>
+                <td colspan="3" bgcolor="#ffedb7">&nbsp;</td>
+                <td colspan="2" bgcolor="#ffe7a1">&nbsp;</td>
+              </tr>
+              <tr style="height: 26px;">
+                <td colspan="2" bgcolor="#fff7e0">&nbsp;</td>
+                <td style="color: #333333;" bgcolor="#fff7e0"><em>1/2026</em></td>
+                <td colspan="5" bgcolor="#fff2cc">&nbsp;</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Sección Versiones (con Ancla #versiones) -->
+        <div id="versiones" class="versiones-anchor">
+          <div class="versiones-header-grid">
+            <div>
+              <table class="versiones-left-table" border="0" cellspacing="0">
+                <tbody>
+                  <tr>
+                    <td style="width: 55px; vertical-align: top; padding: 2px;">
+                      <p style="margin: 4px 0 0 0;"><span class="num-pill-round">06</span></p>
+                    </td>
+                    <td style="vertical-align: top; padding: 2px 4px 2px 10px; text-align: left; line-height: 1.3;">
+                      <a style="font-size: 1.25rem;" href="https://es.wikipedia.org/wiki/Malevaje_(canci%C3%B3n)" target="_blank" rel="noopener noreferrer">Malevaje</a><br>
+                      <a style="font-size: 0.75rem; color: #808080;" href="https://es.wikipedia.org/wiki/Tango_canci%C3%B3n" target="_blank" rel="noopener noreferrer"><em>Tango Canción</em></a><br>
+                      <a href="fuente_malevaje.html" title="Ver Fuente"><img style="width: 32px; height: 32px; margin-top: 4px; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/partitura_gris.png" alt="Fuente" width="32" height="32"></a>
+                      <p style="margin: 8px 0 0 0; text-align: right; font-size: 0.938rem;"><a href="https://es.wikipedia.org/wiki/Enrique_Santos_Disc%C3%A9polo" target="_blank" rel="noopener noreferrer">Enrique Santos<br>Discépolo</a></p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div>
+              <table class="versiones-right-table" border="0" cellspacing="0">
+                <tbody>
+                  <tr>
+                    <td style="width: 34%; vertical-align: middle; text-align: center; padding: 2px;">
+                      <img style="max-width: 82px; width: 100%; height: auto; border: 0;" src="img/discepolo.png" alt="Enrique Santos Discépolo">
+                    </td>
+                    <td style="width: 36%; vertical-align: middle; text-align: left; padding: 2px;">
+                      <img style="max-width: 78px; width: 100%; height: auto; border: 0;" src="img/filiberto.png" alt="Juan de Dios Filiberto"><br>
+                      <span style="font-size: 0.65rem; color: #333333;"><em>por <a href="https://artedelaargentina.com/disciplinas/artista/dibujo/hermenegildo-sabat" target="_blank" rel="noopener noreferrer">Sabat</a></em></span>
+                    </td>
+                    <td style="width: 30%; vertical-align: top; text-align: right; padding: 14px 2px 2px; line-height: 1.25; font-size: 0.938rem;">
+                      <a href="https://es.wikipedia.org/wiki/Juan_de_Dios_Filiberto" target="_blank" rel="noopener noreferrer">Juan de Dios<br>Filiberto</a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="tabla-scroll-container">
+            <table class="tabla-versiones" border="0" cellpadding="6">
+              <tbody>
+                <tr>
+                  <td style="width: 48%; text-align: left;"><a href="https://es.wikipedia.org/wiki/Carlos_Gardel" target="_blank" rel="noopener noreferrer">Carlos Gardel</a></td>
+                  <td style="width: 13%; text-align: center; white-space: nowrap;">1927</td>
+                  <td style="width: 13%; text-align: center;"><a href="https://www.youtube.com/watch?v=gWsPFT2V4t4" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/LOGO_YouTube.png?updatedAt=1790378983650" alt="Video" width="32" height="32"></a></td>
+                  <td style="width: 13%; text-align: center;"><a href="https://drive.google.com/file/d/1ancwGBs5iLWbOkJUlbcCorvVpPsP-_El/view" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/Icono_mp3_gris.png?updatedAt=1795601817178" alt="Audio" width="32" height="32"></a></td>
+                  <td style="width: 13%; text-align: center; white-space: nowrap;"><a href="https://en.wikipedia.org/wiki/C-sharp_minor" target="_blank" rel="noopener noreferrer">C♯m</a></td>
+                </tr>
+                <tr>
+                  <td style="text-align: left;"><a href="https://es.wikipedia.org/wiki/Azucena_Maizani" target="_blank" rel="noopener noreferrer">Azucena Maizani</a></td>
+                  <td style="text-align: center; white-space: nowrap;">1928</td>
+                  <td style="text-align: center;"><a href="https://www.youtube.com/watch?v=EaiBkiTi33Y" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/LOGO_YouTube.png?updatedAt=1790378983650" alt="Video" width="32" height="32"></a></td>
+                  <td style="text-align: center;"><a href="https://drive.google.com/file/d/1p5wspPA2_imDSh9JQKpFL1XzcrledEEA/view" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/Icono_mp3_gris.png?updatedAt=1795601817178" alt="Audio" width="32" height="32"></a></td>
+                  <td style="text-align: center; white-space: nowrap;"><a href="https://en.wikipedia.org/wiki/B_minor" target="_blank" rel="noopener noreferrer">Bm</a></td>
+                </tr>
+                <tr>
+                  <td style="text-align: left;"><a href="https://es.wikipedia.org/wiki/Edmundo_Rivero" target="_blank" rel="noopener noreferrer">Edmundo Rivero</a></td>
+                  <td style="text-align: center; white-space: nowrap;">1959</td>
+                  <td style="text-align: center;"><a href="https://www.youtube.com/watch?v=0yPZPqAeLnU" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/LOGO_YouTube.png?updatedAt=1790378983650" alt="Video" width="32" height="32"></a></td>
+                  <td style="text-align: center;"><a href="https://drive.google.com/file/d/1upeaizkh740Oxk3wRLx6IIUDRket0J6e/view" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/Icono_mp3_gris.png?updatedAt=1795601817178" alt="Audio" width="32" height="32"></a></td>
+                  <td style="text-align: center; white-space: nowrap;"><a href="https://en.wikipedia.org/wiki/B_minor" target="_blank" rel="noopener noreferrer">Bm</a></td>
+                </tr>
+                <tr>
+                  <td style="text-align: left;"><a href="https://es.wikipedia.org/wiki/Roberto_Goyeneche" target="_blank" rel="noopener noreferrer">Roberto Goyeneche</a></td>
+                  <td style="text-align: center; white-space: nowrap;">1977</td>
+                  <td style="text-align: center;"><a href="https://www.youtube.com/watch?v=QpHdJkl-Hb4" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/LOGO_YouTube.png?updatedAt=1790378983650" alt="Video" width="32" height="32"></a></td>
+                  <td style="text-align: center;"><a href="https://drive.google.com/file/d/1pMeFetiZmmvSMk91PFWB4LBxynR5ma3M/view" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/Icono_mp3_gris.png?updatedAt=1795601817178" alt="Audio" width="32" height="32"></a></td>
+                  <td style="text-align: center; white-space: nowrap;"><a href="https://en.wikipedia.org/wiki/B_minor" target="_blank" rel="noopener noreferrer">Bm</a></td>
+                </tr>
+                <tr>
+                  <td style="text-align: left;"><a href="https://www.todotango.com/creadores/biografia/988/Maria-Volonte/" target="_blank" rel="noopener noreferrer">María Volonté</a></td>
+                  <td style="text-align: center; white-space: nowrap;">1996</td>
+                  <td style="text-align: center;"><a href="https://youtu.be/s5s4djzGcno" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/LOGO_YouTube.png?updatedAt=1790378983650" alt="Video" width="32" height="32"></a></td>
+                  <td style="text-align: center;"><a href="https://drive.google.com/file/d/1BYCzFMbarsNvqGFi0VTM0Z_bw9PNql0N/view" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/Icono_mp3_gris.png?updatedAt=1795601817178" alt="Audio" width="32" height="32"></a></td>
+                  <td style="text-align: center; white-space: nowrap;"><a href="https://en.wikipedia.org/wiki/G_minor" target="_blank" rel="noopener noreferrer">Gm</a></td>
+                </tr>
+                <tr>
+                  <td style="text-align: left;"><a href="https://en.wikipedia.org/wiki/Amelita_Baltar" target="_blank" rel="noopener noreferrer">Amelita Baltar</a></td>
+                  <td style="text-align: center; white-space: nowrap;">1999</td>
+                  <td style="text-align: center;"><a href="https://youtu.be/2OKPPU1__RU" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/LOGO_YouTube.png?updatedAt=1790378983650" alt="Video" width="32" height="32"></a></td>
+                  <td style="text-align: center;"><a href="https://drive.google.com/file/d/1BBlabhjpc0NjEcD37OR4Zlsar4Nkwu1Q/view" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/Icono_mp3_gris.png?updatedAt=1795601817178" alt="Audio" width="32" height="32"></a></td>
+                  <td style="text-align: center; white-space: nowrap;"><a href="https://en.wikipedia.org/wiki/F_minor" target="_blank" rel="noopener noreferrer">Fm</a></td>
+                </tr>
+                <tr>
+                  <td style="text-align: left;"><a href="https://www.pagina12.com.ar/diario/suplementos/espectaculos/3-14499-2009-07-09.html" target="_blank" rel="noopener noreferrer">Fernando Rabih</a> <a href="https://www.eltangoysusinvitados.com/2010/08/federico-mizrahi.html" target="_blank" rel="noopener noreferrer">Federico Mizrahi</a></td>
+                  <td style="text-align: center; white-space: nowrap;">2006</td>
+                  <td style="text-align: center;"><a href="https://youtu.be/C-Rllx01tKo" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/LOGO_YouTube.png?updatedAt=1790378983650" alt="Video" width="32" height="32"></a></td>
+                  <td style="text-align: center;"><a href="https://drive.google.com/file/d/1Jhla040P4gNWsAG6mR1Q9hKbkWb0e3uP/view" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/Icono_mp3_gris.png?updatedAt=1795601817178" alt="Audio" width="32" height="32"></a></td>
+                  <td style="text-align: center; white-space: nowrap;"><a href="https://en.wikipedia.org/wiki/F-sharp_minor" target="_blank" rel="noopener noreferrer">F♯m</a></td>
+                </tr>
+                <tr>
+                  <td style="text-align: left;"><a href="https://es.wikipedia.org/wiki/Susana_Rinaldi" target="_blank" rel="noopener noreferrer">Susana Rinaldi</a></td>
+                  <td style="text-align: center; white-space: nowrap;">2011</td>
+                  <td style="text-align: center;"><a href="https://youtu.be/K_HXstK01lw" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/LOGO_YouTube.png?updatedAt=1790378983650" alt="Video" width="32" height="32"></a></td>
+                  <td style="text-align: center;"><a href="https://drive.google.com/file/d/1MEyZSg_TQkBLwrNMU2WX7LotWpXoYkQA/view" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/Icono_mp3_gris.png?updatedAt=1795601817178" alt="Audio" width="32" height="32"></a></td>
+                  <td style="text-align: center; white-space: nowrap;"><a href="https://en.wikipedia.org/wiki/G_minor" target="_blank" rel="noopener noreferrer">Gm</a></td>
+                </tr>
+                <tr>
+                  <td style="text-align: left;"><a href="https://es.wikipedia.org/wiki/Malena_Muyala" target="_blank" rel="noopener noreferrer">Malena Muyala</a></td>
+                  <td style="text-align: center; white-space: nowrap;">2012</td>
+                  <td style="text-align: center;"><a href="https://www.youtube.com/watch?v=tAqsjiijndQ" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/LOGO_YouTube.png?updatedAt=1790378983650" alt="Video" width="32" height="32"></a></td>
+                  <td style="text-align: center;"><a href="https://drive.google.com/file/d/12EjRS2j6Nc-bgAUqmocRTUdHV_NnUBgO/view" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/Icono_mp3_gris.png?updatedAt=1795601817178" alt="Audio" width="32" height="32"></a></td>
+                  <td style="text-align: center; white-space: nowrap;"><a href="https://en.wikipedia.org/wiki/A_minor" target="_blank" rel="noopener noreferrer">Am</a></td>
+                </tr>
+                <tr>
+                  <td style="text-align: left;"><a href="https://es.wikipedia.org/wiki/Ariel_Ardit" target="_blank" rel="noopener noreferrer">Ariel Ardit</a></td>
+                  <td style="text-align: center; white-space: nowrap;">2022</td>
+                  <td style="text-align: center;"><a href="https://www.youtube.com/watch?v=tu9oEsAnllA" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/LOGO_YouTube.png?updatedAt=1790378983650" alt="Video" width="32" height="32"></a></td>
+                  <td style="text-align: center;"><a href="https://drive.google.com/file/d/1VJtcOrXyo0h1QMYC4XYwVeYdGqnkfgZt/view" target="_blank" rel="noopener noreferrer"><img style="width: 32px; height: 32px; vertical-align: middle; border: 0;" src="https://ik.imagekit.io/BiblioDigitalEmpa/Iconos/Generales/Icono_mp3_gris.png?updatedAt=1795601817178" alt="Audio" width="32" height="32"></a></td>
+                  <td style="text-align: center; white-space: nowrap;"><a href="https://en.wikipedia.org/wiki/D_minor" target="_blank" rel="noopener noreferrer">Dm</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="lesson-nav-bottom">
+        <a href="pagina5.html" class="btn-lesson-nav">&larr; Anterior: Continuando el Tangazo</a>
+        <a href="pagina7.html" class="btn-lesson-nav">Siguiente: Sur &rarr;</a>
+      </div>
+    </main>
+
+    <!-- Índice Lateral Derecho Despejado -->
+    <aside class="sidebar-column" aria-label="Índice de la unidad">
+      <div class="sidebar-header">Un Tangazo, toque con quién toque...</div>
+      <ul class="sidebar-list">
+        <li>
+          <a href="index.html">
+            <span class="step-num">01</span>
+            <span>La propuesta</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina2.html">
+            <span class="step-num">02</span>
+            <span>¡El Tangazo de la Baldosa!</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina3.html">
+            <span class="step-num">03</span>
+            <span>Continuando el Tangazo</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina4.html">
+            <span class="step-num">04</span>
+            <span>El tangazo de la Cunita</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina5.html">
+            <span class="step-num">05</span>
+            <span>Continuando el Tangazo</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina6.html" class="active">
+            <span class="step-num">06</span>
+            <span>Malevaje</span>
+          </a>
+        </li>
+        <li>
+          <a href="pagina7.html">
+            <span class="step-num">07</span>
+            <span>Sur</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+  </div>
+
+  <!-- Firma Unificada -->
+  <footer class="lms-footer-credits">
+    Mariana Bresolin | Diseño y Desarrollo Pedagógico
+  </footer>
+
+</body>
+</html>
